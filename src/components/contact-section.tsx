@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { contact, profile } from "@/content/site";
+import { issueFormToken } from "@/lib/contact-guard";
 import { ContactForm } from "./contact-form";
 import { secondaryButtonClass } from "./styles";
 
@@ -11,7 +12,7 @@ export async function ContactSection() {
   return (
     <>
       {configured ? (
-        <ContactForm />
+        <ContactForm token={issueFormToken()} />
       ) : (
         <p className="max-w-xl border-t border-accent pt-5 text-lg">{contact.unavailable}</p>
       )}
@@ -22,6 +23,9 @@ export async function ContactSection() {
         </a>
         <a href={profile.links.github} className={secondaryButtonClass}>
           GitHub
+        </a>
+        <a href={profile.links.cv} download className={secondaryButtonClass}>
+          Télécharger mon CV <span className="ml-1.5 font-mono text-xs text-muted">pdf</span>
         </a>
       </div>
     </>

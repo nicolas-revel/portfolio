@@ -8,7 +8,7 @@ const initialState: ContactState = { status: "idle", message: "" };
 const inputClass =
   "mt-1 w-full rounded-[3px] border border-border bg-surface px-3 py-2.5 text-foreground outline-none focus:border-accent";
 
-export function ContactForm() {
+export function ContactForm({ token }: { token: string }) {
   const [state, formAction, pending] = useActionState(sendContact, initialState);
 
   if (state.status === "sent") {
@@ -23,12 +23,20 @@ export function ContactForm() {
     <form action={formAction} className="grid max-w-2xl gap-5 sm:grid-cols-2">
       <label className="text-sm">
         Nom
-        <input name="name" autoComplete="name" required maxLength={120} className={inputClass} />
+        <input
+          name="name"
+          defaultValue={state.values?.name}
+          autoComplete="name"
+          required
+          maxLength={120}
+          className={inputClass}
+        />
       </label>
       <label className="text-sm">
         E-mail
         <input
           name="email"
+          defaultValue={state.values?.email}
           type="email"
           autoComplete="email"
           required
@@ -38,12 +46,19 @@ export function ContactForm() {
       </label>
       <label className="text-sm sm:col-span-2">
         Entreprise <span className="text-muted">(facultatif)</span>
-        <input name="company" autoComplete="organization" maxLength={200} className={inputClass} />
+        <input
+          name="company"
+          defaultValue={state.values?.company}
+          autoComplete="organization"
+          maxLength={200}
+          className={inputClass}
+        />
       </label>
       <label className="text-sm sm:col-span-2">
         Votre projet
         <textarea
           name="message"
+          defaultValue={state.values?.message}
           required
           rows={5}
           maxLength={5000}
@@ -51,6 +66,7 @@ export function ContactForm() {
           className={`${inputClass} placeholder:text-muted`}
         />
       </label>
+      <input type="hidden" name="token" value={token} />
       <label aria-hidden className="hidden">
         Site web
         <input name="website" tabIndex={-1} autoComplete="off" />

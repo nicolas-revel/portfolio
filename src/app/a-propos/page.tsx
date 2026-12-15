@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ContactCta } from "@/components/contact-cta";
 import { PageTitle } from "@/components/page-title";
 import { SectionLabel } from "@/components/section-label";
-import { sectionClass, titleClass } from "@/components/styles";
-import { about, background, experiences, method } from "@/content/site";
+import { secondaryButtonClass, sectionClass, titleClass } from "@/components/styles";
+import { about, background, experiences, method, profile } from "@/content/site";
 
 export const metadata: Metadata = {
   title: about.title,
@@ -48,6 +48,9 @@ export default function AboutPage() {
             );
           })}
         </ol>
+        <a href={profile.links.cv} download className={`${secondaryButtonClass} mt-10 text-sm`}>
+          Télécharger mon CV <span className="ml-1.5 font-mono text-xs text-muted">pdf</span>
+        </a>
       </section>
 
       <section className={sectionClass}>

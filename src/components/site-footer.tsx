@@ -12,6 +12,7 @@ export function SiteFooter() {
       <span className="flex gap-5">
         <a href={profile.links.linkedin} className="hover:text-foreground">linkedin</a>
         <a href={profile.links.github} className="hover:text-foreground">github</a>
+        <a href={profile.links.cv} download className="hover:text-foreground">cv</a>
         <Link href="/contact" className="hover:text-foreground">contact</Link>
       </span>
       </div>

@@ -48,3 +48,22 @@ dans « Envoyés » comme un mail à soi-même, au lieu de la boîte de récepti
 
 Après une modification : recopier `compose.yml` sur le VPS si besoin, puis `./deploy.sh`.
 Sans ce fichier, le site fonctionne et la page contact renvoie vers LinkedIn.
+
+### Filtrage anti-spam
+
+Sans captcha ni cookie (`src/lib/contact-guard.ts`) :
+
+- champ piège invisible et jeton signé posé à l'affichage de la page : un envoi direct au serveur, ou
+  rempli en moins de 4 s, est écarté ;
+- 3 messages par IP toutes les 10 min, 8 par jour ; un même message n'est transmis qu'une fois par jour ;
+- analyse du contenu (liens, mots-clés de démarchage SEO/agence/crypto, alphabet non latin…) : deux
+  signaux ou plus, le message est écarté (le robot croit qu'il est parti) ; un seul, il arrive avec
+  `[spam ?]` en tête d'objet et le signal en bas du mail.
+
+Les messages écartés sont tracés dans les logs du conteneur (`Formulaire de contact : écarté`, visibles
+dans Dozzle). `CONTACT_SECRET` (facultatif) signe le jeton ; par défaut il est dérivé de `SMTP_PASS`.
+
+### CV
+
+`public/cv-nicolas-revel.pdf`, servi à https://nicolasrevel.fr/cv-nicolas-revel.pdf. Pour le mettre à
+jour, remplacer le fichier en gardant ce nom.

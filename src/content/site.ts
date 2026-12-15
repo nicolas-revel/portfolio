@@ -14,6 +14,8 @@ export const profile = {
   links: {
     github: "https://github.com/nicolas-revel",
     linkedin: "https://www.linkedin.com/in/nicolas-revel",
+    // Fichier dans public/ : remplacer le PDF en gardant ce nom pour que l'adresse ne change pas.
+    cv: "/cv-nicolas-revel.pdf",
   },
 };
 
